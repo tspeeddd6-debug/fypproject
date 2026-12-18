@@ -1074,7 +1074,7 @@
         ctx.restore();
       });
 
-            const cx = game.basketX * w;
+      const cx = game.basketX * w;
       const cy = h - 34;
 
       // Raised cute arms behind the body so they blend cleanly
@@ -1163,7 +1163,6 @@
       ctx.quadraticCurveTo(cx - 2.5, cy + 7.5, cx, cy + 3.5);
       ctx.quadraticCurveTo(cx + 2.5, cy + 7.5, cx + 5, cy + 3.5);
       ctx.stroke();
-
 
       game.sparkles.forEach((sp) => {
         ctx.fillStyle = '#FFE066';
@@ -1333,7 +1332,7 @@
       burstConfetti();
     }
 
-        function sendToGmail() {
+    function sendToGmail() {
       playChime([659.25, 880, 1046.5], 0.25);
       const recipientEmail = 'bryteh19@gmail.com';
       const replySubject = "吉伊告白任务通关回应";
@@ -1349,28 +1348,27 @@
         toast.classList.remove('hidden');
       }
 
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const isAndroid = /Android/i.test(navigator.userAgent);
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-      if (isMobile) {
+      if (isAndroid) {
+        // Android Chrome intent directly opens the native Gmail app compose screen
         const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`;
-        if (isIOS) {
-          // Try Gmail app directly on iPhone/iPad, fall back to default Mail app
-          window.location.href = `googlegmail:///co?to=${encodeURIComponent(recipientEmail)}&subject=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`;
-          setTimeout(() => {
-            window.location.href = mailtoUrl;
-          }, 800);
-        } else {
-          // On Android, mailto: directly opens the Gmail app compose screen
+        window.location.href = `intent:${mailtoUrl}#Intent;action=android.intent.action.SENDTO;package=com.google.android.gm;end`;
+      } else if (isIOS) {
+        // iOS directly opens the Gmail app via its URL scheme, falling back to mailto:
+        const gmailAppUrl = `googlegmail:///co?to=${encodeURIComponent(recipientEmail)}&subject=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`;
+        const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`;
+        window.location.href = gmailAppUrl;
+        setTimeout(() => {
           window.location.href = mailtoUrl;
-        }
+        }, 800);
       } else {
         // Desktop browser: keep Gmail web compose
         const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`;
         window.open(gmailUrl, '_blank', 'noopener,noreferrer');
       }
     }
-
 
     // =========================================================================
     // 7. PASTEL CONFETTI & FLOATING BACKGROUND DECOR
