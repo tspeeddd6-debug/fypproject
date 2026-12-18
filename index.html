@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吉伊 ♡ 特别告白大冒险</title>
+  <!-- Load Fredoka & Nunito for soft, bubbly Nagano-inspired rounded typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FFFDF7',
+            paperWarm: '#FFF6E8',
+            ink: '#3B2E2A',
+            inkSoft: '#6E5A52',
+            blush: '#FF9EB5',
+            blushDeep: '#FF6B93',
+            blushLight: '#FFE5EC',
+            sky: '#7CC6FE',
+            skyLight: '#E3F3FF',
+            butter: '#FFE066',
+            butterLight: '#FFF8D6',
+            clover: '#A8E6CF',
+            cloverLight: '#E8FBF3',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'Nunito', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFFDF7;
+      color: #3B2E2A;
+      background-image:
+        radial-gradient(#FFE5EC 2px, transparent 2px),
+        radial-gradient(#E3F3FF 2px, #FFFDF7 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-bubbly {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    .manga-card {
+      background: #FFFFFF;
+      border: 3.5px solid #3B2E2A;
+      border-radius: 26px;
+      box-shadow: 6px 6px 0px #3B2E2A;
+    }
+
+    .sticker-frame {
+      position: relative;
+      background: #FFFDF7;
+      border: 3px solid #3B2E2A;
+      border-radius: 22px;
+      box-shadow: 4px 4px 0px #3B2E2A;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 20px;
+      background: rgba(255, 158, 181, 0.85);
+      border: 2px solid #3B2E2A;
+      border-radius: 4px;
+      z-index: 10;
+    }
+
+    .btn-kawaii {
+      border: 3px solid #3B2E2A;
+      border-radius: 9999px;
+      box-shadow: 0 4px 0 #3B2E2A;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, opacity 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-kawaii:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #3B2E2A;
+    }
+
+    .btn-kawaii:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #3B2E2A;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .is-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    .is-open .wax-seal {
+      transform: scale(0) rotate(25deg);
+      opacity: 0;
+    }
+
+    @keyframes floatFrame {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1.2deg); }
+    }
+
+    @keyframes panicShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-5px) rotate(-2deg); }
+      75% { transform: translateX(5px) rotate(2deg); }
+    }
+
+    @keyframes bgDriftA {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(10deg); }
+    }
+
+    @keyframes bgDriftB {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-10deg); }
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .anim-float-frame {
+      animation: floatFrame 3.2s ease-in-out infinite;
+    }
+
+    .anim-panic {
+      animation: panicShake 0.35s ease-in-out infinite;
+    }
+
+    .panel-enter {
+      animation: panelFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-blushLight">
+  <!-- Floating Background Decor -->
+  <div id="floating-decor" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
+
+  <!-- Full-Screen Celebration Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Top Header Bar -->
+  <header class="relative z-20 w-full max-w-xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2 bg-white border-[3px] border-ink rounded-full px-3.5 py-1.5 shadow-[3px_3px_0_#3B2E2A]">
+      <span class="text-base">☘</span>
+      <span class="font-bubbly font-bold text-xs sm:text-sm tracking-wide text-ink">吉伊 • 告白大冒险</span>
+    </div>
+
+    <!-- Stage Progress Dots -->
+    <div class="flex items-center gap-1.5 bg-white border-[3px] border-ink rounded-full px-3 py-1.5 shadow-[3px_3px_0_#3B2E2A]">
+      <span data-stage-dot="1" class="w-5 h-2.5 rounded-full bg-blushDeep border-2 border-ink transition-all duration-300"></span>
+      <span data-stage-dot="2" class="w-2.5 h-2.5 rounded-full bg-paperWarm border-2 border-ink transition-all duration-300"></span>
+      <span data-stage-dot="3" class="w-2.5 h-2.5 rounded-full bg-paperWarm border-2 border-ink transition-all duration-300"></span>
+      <span data-stage-dot="4" class="w-2.5 h-2.5 rounded-full bg-paperWarm border-2 border-ink transition-all duration-300"></span>
+      <span data-stage-dot="5" class="w-2.5 h-2.5 rounded-full bg-paperWarm border-2 border-ink transition-all duration-300"></span>
+    </div>
+
+    <!-- Sound Mute/Unmute Toggle -->
+    <button
+      type="button"
+      onclick="toggleSound()"
+      aria-label="切换音乐音效"
+      class="btn-kawaii bg-butter px-3.5 py-1.5 font-bubbly font-bold text-sm text-ink flex items-center justify-center"
+    >
+      <span id="sound-icon">♪</span>
+    </button>
+  </header>
+
+  <!-- Main Quest Container -->
+  <main class="relative z-10 flex-1 flex items-center justify-center w-full max-w-xl mx-auto px-4 py-3">
+    <!-- =================================================================== -->
+    <!-- STAGE 1: SPECIAL DELIVERY ENVELOPE                                  -->
+    <!-- =================================================================== -->
+    <section id="stage-1" class="w-full manga-card p-5 sm:p-7 text-center panel-enter">
+      <div class="inline-flex items-center gap-1.5 bg-butterLight border-2 border-ink rounded-full px-3.5 py-1 text-xs font-bold text-ink mb-3">
+        <span>✨ 特别讨伐・告白任务</span>
+        <span>•</span>
+        <span>1 级</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-ink leading-tight mb-1.5">
+        一份专属于你的特别快递！
+      </h1>
+      <p class="text-sm sm:text-base text-inkSoft font-semibold mb-4">
+        吉伊和小八给你带来了一封秘密信件 ♡
+      </p>
+
+      <!-- Character Sticker Frame -->
+      <div
+        class="sticker-frame w-44 h-40 sm:w-48 sm:h-44 mx-auto p-2 mb-5 bg-white anim-float-frame flex items-center justify-center"
+      >
+        <div class="washi-tape"></div>
+        <img id="img-envelope" alt="吉伊和小八" class="w-full h-full object-contain rounded-xl" />
+        <span class="absolute -bottom-2.5 right-2 bg-skyLight border-2 border-ink rounded-full px-2.5 py-0.5 text-[11px] font-bold text-ink">
+          エイエイオー〜♡
+        </span>
+      </div>
+
+      <!-- Interactive Wax-Sealed Envelope -->
+      <div
+        id="envelope-box"
+        onclick="openEnvelope()"
+        role="button"
+        tabindex="0"
+        onkeydown="if(event.key==='Enter'||event.key===' ') openEnvelope()"
+        class="relative w-64 sm:w-72 h-36 mx-auto bg-blushLight border-[3px] border-ink rounded-2xl shadow-[4px_4px_0_#3B2E2A] cursor-pointer overflow-hidden mb-5 group transition-transform hover:scale-[1.02]"
+      >
+        <!-- Inner Letter Peek -->
+        <div class="absolute inset-x-4 top-3 bottom-3 bg-white border-2 border-ink rounded-xl flex flex-col items-center justify-center p-2">
+          <span class="text-xs font-bold text-blushDeep uppercase tracking-wider">绝密信件 ♡</span>
+          <span class="font-bubbly text-sm font-bold text-ink mt-0.5">请打开我吧！</span>
+        </div>
+
+        <!-- Envelope Top Flap -->
+        <div class="envelope-flap absolute inset-x-0 top-0 h-20 bg-blush border-b-[3px] border-ink rounded-t-xl flex items-end justify-center pb-1"></div>
+
+        <!-- Heart Wax Seal -->
+        <div class="wax-seal absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="w-12 h-12 rounded-full bg-blushDeep border-[3px] border-ink shadow-[2px_2px_0_#3B2E2A] flex items-center justify-center text-white text-xl group-hover:scale-110 transition-transform">
+            ♡
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="openEnvelope()"
+        class="btn-kawaii bg-blush hover:bg-blushDeep hover:text-white text-ink font-bubbly font-bold text-base sm:text-lg px-7 py-3 w-full sm:w-auto"
+      >
+        打开信件 💌
+      </button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 2: 3 MANGA STORY PANELS                                       -->
+    <!-- =================================================================== -->
+    <section id="stage-2" class="hidden w-full manga-card p-5 sm:p-7 text-center">
+      <div class="flex items-center justify-between mb-3">
+        <span id="panel-counter" class="bg-skyLight border-2 border-ink rounded-full px-3 py-1 text-xs font-bold text-ink">
+          第 1 / 3 话
+        </span>
+        <div id="panel-dots" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <div id="manga-panel-viewport" class="min-h-[300px] sm:min-h-[320px] flex flex-col items-center justify-center py-2"></div>
+
+      <div class="flex items-center justify-between gap-3 mt-4 pt-3 border-t-2 border-dashed border-ink/20">
+        <button
+          type="button"
+          onclick="prevMangaPanel()"
+          class="btn-kawaii bg-paperWarm text-ink font-bubbly font-bold text-sm sm:text-base px-5 py-2.5"
+        >
+          ← 上一页
+        </button>
+        <button
+          type="button"
+          id="btn-panel-next"
+          onclick="nextMangaPanel()"
+          class="btn-kawaii bg-blush hover:bg-blushDeep hover:text-white text-ink font-bubbly font-bold text-sm sm:text-base px-6 py-2.5 flex-1 sm:flex-initial"
+        >
+          下一页 ♡
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 3: 100%-WIN CHIIKAWA LOVE CATCHER MINIGAME                    -->
+    <!-- =================================================================== -->
+    <section id="stage-3" class="hidden w-full manga-card p-4 sm:p-6 text-center">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <span class="bg-butter border-2 border-ink rounded-full px-3 py-1 text-xs font-bold text-ink">
+          🎮 迷你任务：接住 15 颗爱心！
+        </span>
+        <div class="flex items-center gap-2">
+          <span class="bg-blushLight border-2 border-ink rounded-full px-3 py-1 text-xs font-bold text-ink">
+            ♡ <span id="game-score-text">0</span> / 15
+          </span>
+          <span id="game-timer-badge" class="bg-skyLight border-2 border-ink rounded-full px-3 py-1 text-xs font-bold text-ink">
+            ⏱ 10秒
+          </span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-3.5 bg-paperWarm border-2 border-ink rounded-full overflow-hidden mb-2.5">
+        <div id="game-progress-bar" class="h-full bg-blushDeep transition-all duration-200" style="width: 0%"></div>
+      </div>
+
+      <!-- Interactive Canvas Area -->
+      <div id="minigame-container" class="relative w-full h-64 sm:h-72 bg-skyLight/60 border-[3px] border-ink rounded-2xl overflow-hidden touch-none select-none">
+        <canvas id="love-game-canvas" class="block w-full h-full"></canvas>
+
+        <!-- Win Overlay -->
+        <div id="game-win-overlay" class="hidden absolute inset-0 bg-white/95 flex flex-col items-center justify-center p-4 z-20">
+          <div
+            class="w-28 h-28 border-[3px] border-ink rounded-2xl bg-butterLight p-1.5 mb-2 shadow-[3px_3px_0_#3B2E2A]"
+          >
+            <img id="img-game-win" alt="吉伊拿着棒棒糖开心跳舞" class="w-full h-full object-contain rounded-xl" />
+          </div>
+          <h3 class="font-bubbly text-xl sm:text-2xl font-bold text-ink">
+            任务通关啦！！🎉
+          </h3>
+          <p class="text-xs sm:text-sm font-bold text-inkSoft mb-3">
+            你成功解锁了吉伊的秘密问题！
+          </p>
+          <button
+            type="button"
+            onclick="goToStage(4)"
+            class="btn-kawaii bg-blushDeep text-white font-bubbly font-bold text-base px-6 py-2.5"
+          >
+            查看我的问题 ♡ →
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Touch / Helper Controls -->
+      <div class="flex items-center justify-center gap-4 mt-3">
+        <button
+          type="button"
+          onclick="nudgeBasket(-1)"
+          class="btn-kawaii bg-paperWarm px-6 py-2 font-bubbly font-bold text-sm text-ink flex-1 max-w-[140px]"
+        >
+          ◀ 向左
+        </button>
+
+        <button
+          type="button"
+          onclick="nudgeBasket(1)"
+          class="btn-kawaii bg-paperWarm px-6 py-2 font-bubbly font-bold text-sm text-ink flex-1 max-w-[140px]"
+        >
+          向右 ▶
+        </button>
+      </div>
+      <p id="game-helper-status" class="text-[11px] font-bold text-inkSoft mt-1.5">
+        在天空区域拖动/点击或使用按钮接住爱心并躲开 👾 吧！
+      </p>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 4: THE GIRLFRIEND PROPOSAL QUESTION                           -->
+    <!-- =================================================================== -->
+    <section id="stage-4" class="hidden w-full manga-card p-5 sm:p-7 text-center">
+      <div class="inline-flex items-center gap-1.5 bg-blushLight border-2 border-ink rounded-full px-3.5 py-1 text-xs font-bold text-ink mb-3">
+        <span>💓 最终目标</span>
+        <span>•</span>
+        <span>重要任务</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-ink leading-tight mb-2">
+        你愿意给我个机会做你的另一半吗？♡
+      </h2>
+
+      <!-- Speech Bubble -->
+      <div class="inline-block bg-butterLight border-2 border-ink rounded-2xl px-4 py-1.5 text-xs sm:text-sm font-bold text-ink mb-4 shadow-[2px_2px_0_#3B2E2A]">
+        <span id="proposal-speech">小八: なんとかなれーッ！（一定会有办法的！！）✨</span>
+      </div>
+
+      <!-- Character Reaction Frame -->
+      <div
+        id="proposal-sticker-box"
+        class="sticker-frame w-48 h-44 sm:w-52 sm:h-48 mx-auto p-2 mb-6 bg-white anim-float-frame flex items-center justify-center"
+      >
+        <div class="washi-tape"></div>
+        <img id="img-proposal-reaction" alt="害羞脸红捧着四叶草的吉伊" class="w-full h-full object-contain rounded-xl" />
+        <span id="proposal-sfx-badge" class="absolute -bottom-2.5 right-2 bg-blushLight border-2 border-ink rounded-full px-2.5 py-0.5 text-[11px] font-bold text-ink">
+          害羞...💓
+        </span>
+      </div>
+
+      <!-- Yes / No Buttons -->
+      <div class="relative min-h-[76px] flex flex-wrap items-center justify-center gap-4">
+        <button
+          type="button"
+          id="btn-yes"
+          onpointerdown="handleYesHoldStart(event)"
+          onpointerup="handleYesHoldEnd(event)"
+          onpointercancel="handleYesHoldCancel()"
+          onpointerleave="handleYesHoldCancel()"
+          onkeydown="handleYesKeyDown(event)"
+          onkeyup="handleYesKeyUp(event)"
+          class="btn-kawaii bg-blushDeep text-white font-bubbly font-bold text-lg sm:text-xl px-8 py-3.5 z-20"
+        >
+          我愿意！！♡
+        </button>
+
+        <button
+          type="button"
+          id="btn-no"
+          onpointerenter="handleNoDodge(event)"
+          onclick="handleNoDodge(event)"
+          class="btn-kawaii bg-paperWarm text-inkSoft font-bubbly font-bold text-sm sm:text-base px-5 py-2.5 z-10"
+        >
+          不要...
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 5: OFFICIAL COUPLE CERTIFICATE & MESSENGER REPLY              -->
+    <!-- =================================================================== -->
+    <section id="stage-5" class="hidden w-full manga-card p-5 sm:p-7 text-center">
+      <div class="inline-flex items-center gap-1.5 bg-cloverLight border-2 border-ink rounded-full px-3.5 py-1 text-xs font-bold text-ink mb-2.5">
+        <span>🎉 任务完成！！</span>
+        <span>•</span>
+        <span>呀哈——！</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-ink leading-tight mb-1">
+        她答应啦！！💖
+      </h2>
+      <p class="text-xs sm:text-sm font-bold text-inkSoft mb-4">
+        吉伊、小八和乌萨奇正式为我们庆祝！
+      </p>
+
+      <!-- Celebration Character Sticker -->
+      <div class="sticker-frame w-44 h-40 mx-auto p-2 mb-4 bg-white anim-float-frame flex items-center justify-center">
+        <div class="washi-tape"></div>
+        <img id="img-celebrate" alt="吉伊开心跳舞" class="w-full h-full object-contain rounded-xl" />
+      </div>
+
+      <!-- Official Couple Certificate Card -->
+      <div class="bg-butterLight/80 border-[3px] border-ink rounded-2xl p-4 mb-4 text-left shadow-[4px_4px_0_#3B2E2A]">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-ink/30 pb-2 mb-2.5">
+          <span class="font-bubbly font-bold text-sm sm:text-base text-ink">
+            ☘ 情侣认定证 • 官方恋爱执照
+          </span>
+          <span class="bg-blushDeep text-white border-2 border-ink rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+            1 级
+          </span>
+        </div>
+
+        <div class="space-y-1.5 text-xs sm:text-sm font-bold text-ink">
+          <div class="flex justify-between">
+            <span class="text-inkSoft">官方关系：</span>
+            <span>男朋友 &amp; 女朋友 ♡</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-inkSoft">见证人：</span>
+            <span>吉伊、小八 &amp; 乌萨奇</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-inkSoft">认证日期：</span>
+            <span id="cert-date">今天 ♡</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accept & Send on Gmail CTA -->
+      <button
+        type="button"
+        onclick="sendToGmail()"
+        class="btn-kawaii bg-blush hover:bg-blushDeep hover:text-white text-ink font-bubbly font-bold text-base sm:text-lg px-6 py-3.5 w-full flex items-center justify-center gap-2"
+      >
+        <span>接受 凯谦 的告白</span>
+        <span>✉️</span>
+      </button>
+
+      <div id="gmail-toast" class="hidden mt-3 bg-cloverLight border-2 border-ink rounded-xl p-2.5 text-xs font-bold text-ink">
+        正在打开 Gmail 并为你自动填好 <em>“我愿意做你的女朋友 ♡”</em> 的回复邮件！💖
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 text-center py-3 px-4 text-xs font-bold text-inkSoft">
+    用 ♡ 和 ☘ 精心制作 • なんとかなれーッ！
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE LOGIC, 100%-WIN MINIGAME, WEB AUDIO & CONFETTI            -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION, DATA & SAFE HELPERS
+    // =========================================================================
+    const state = {
+      stage: 1,
+      panelIndex: 0,
+      noDodgeCount: 0,
+      isHoldingYes: false,
+      soundEnabled: true,
+    };
+
+    const SCENE_GIFS = {
+      envelope: '24e49d4344c84b508d9c969b87c7c1f3.gif',
+      panel1: 'chiikawa.gif',
+      panel2: 'v2-0dba63963c1610e9021c8329b15a9749_1440w.gif',
+      panel3: 'chiikawacutiepie-chiikawa.gif',
+      gameWin: 'chiikawa-chiikawa-dancing.gif',
+      hopeful: '0808bb66ab9a45d39a04437b48b17a22.gif',
+      crying: '치이카와-울보-치이카와-울먹 (1).gif',
+      celebrate: 'chiikawa-hachiware.gif',
+    };
+
+    const MANGA_PANELS = [
+      {
+        badge: '第 01 话 • 小小秘密',
+        scene: 'panel1',
+        sfx: '心动...♡',
+        title: '我一直都不知道要怎么说出来。',
+        caption: '每当想到要做任何东西，第一个想到的就是找你一起。但是我不知道你会不会接受我，所以我就不敢说出来。',
+      },
+      {
+        badge: '第 02 话 • 努力改变',
+        scene: 'panel2',
+        sfx: 'なんとかなれーッ！',
+        title: '我已经找不到比你更能让我改变的女生了！',
+        caption: '我发现到我都会想为你而改变，虽然有时候我好像没改成可是我真的会努力改变我的坏习惯。就像小八喊着“なんとかなれーッ！”一样，无论遇到什么任务，我都尽全力做出改变。',
+      },
+      {
+        badge: '第 03 话 • 最终准备',
+        scene: 'panel3',
+        sfx: '你可以的...☘',
+        title: '在我向你问出那个超级重要的问题之前…',
+        caption: '吉伊拿着幸运的四叶草为你加油！先来完成一个超级简单的小任务，解锁我的秘密问题吧！',
+      },
+    ];
+
+    const NO_REACTIONS = [
+      {
+        sfx: '哇啊…😭',
+        speech: '吉伊: 呜呜…真的不要吗…？（泪眼汪汪）',
+        noText: '真的不要吗？',
+      },
+      {
+        sfx: '呜哇…😢',
+        speech: '小八: 拜托啦再考虑一下嘛！',
+        noText: '再想想嘛…',
+      },
+      {
+        sfx: '哇啊…😭',
+        speech: '乌萨奇: 呀哈？！（怎么可以按这个！）',
+        noText: '点不到我！',
+      },
+      {
+        sfx: '暴哭…💦',
+        speech: '吉伊已经准备好超大的布丁要请你吃啦…',
+        noText: '快按愿意啦',
+      },
+      {
+        sfx: '哇啊…😭',
+        speech: '这个按钮要自己消失啦！！',
+        noText: '拜拜啦…',
+      },
+    ];
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function buildFallbackStickerURI(sceneKey) {
+      const configs = {
+        envelope: { bg: '#FFF8D6', cheek: '#FF9EB5', text: '吉伊♡小八', clover: false, tear: false, lollipop: false },
+        panel1: { bg: '#FFE5EC', cheek: '#FF6B93', text: '想找你一起', clover: false, tear: false, lollipop: false },
+        panel2: { bg: '#E8FBF3', cheek: '#FF9EB5', text: '一起加油！', clover: true, tear: false, lollipop: false },
+        panel3: { bg: '#FFE5EC', cheek: '#FF6B93', text: '四叶草♡', clover: true, tear: false, lollipop: false },
+        gameWin: { bg: '#FFF8D6', cheek: '#FF9EB5', text: '通关啦！', clover: false, tear: false, lollipop: true },
+        hopeful: { bg: '#FFFDF7', cheek: '#FF9EB5', text: '害羞...♡', clover: true, tear: false, lollipop: false },
+        crying: { bg: '#DFF2C8', cheek: '#FF9EB5', text: '哇啊…', clover: false, tear: true, lollipop: false },
+        celebrate: { bg: '#FFE5EC', cheek: '#FF6B93', text: '呀哈！', clover: true, tear: false, lollipop: true },
+      };
+      const cfg = configs[sceneKey] || configs.hopeful;
+      const bodyFill = sceneKey === 'panel3' ? '#FFD6E0' : '#FFFFFF';
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160">
+          <rect width="180" height="160" rx="22" fill="${cfg.bg}"/>
+          <circle cx="58" cy="44" r="13" fill="${bodyFill}" stroke="#3B2E2A" stroke-width="4.5"/>
+          <circle cx="122" cy="44" r="13" fill="${bodyFill}" stroke="#3B2E2A" stroke-width="4.5"/>
+          <ellipse cx="90" cy="92" rx="52" ry="46" fill="${bodyFill}" stroke="#3B2E2A" stroke-width="4.5"/>
+          <ellipse cx="56" cy="96" rx="11" ry="7" fill="${cfg.cheek}" opacity="0.85"/>
+          <ellipse cx="124" cy="96" rx="11" ry="7" fill="${cfg.cheek}" opacity="0.85"/>
+          <circle cx="72" cy="84" r="5" fill="#3B2E2A"/>
+          <circle cx="108" cy="84" r="5" fill="#3B2E2A"/>
+          <circle cx="70" cy="82" r="1.8" fill="#FFFFFF"/>
+          <circle cx="106" cy="82" r="1.8" fill="#FFFFFF"/>
+          ${cfg.tear ? '<ellipse cx="68" cy="96" rx="4" ry="7" fill="#7CC6FE"/><ellipse cx="112" cy="96" rx="4" ry="7" fill="#7CC6FE"/>' : ''}
+          <path d="M82 95 Q86 101 90 95 Q94 101 98 95" fill="none" stroke="#3B2E2A" stroke-width="3.5" stroke-linecap="round"/>
+          ${cfg.clover ? '<circle cx="42" cy="112" r="6" fill="#7ED957" stroke="#3B2E2A" stroke-width="2"/><circle cx="52" cy="112" r="6" fill="#7ED957" stroke="#3B2E2A" stroke-width="2"/><circle cx="47" cy="104" r="6" fill="#7ED957" stroke="#3B2E2A" stroke-width="2"/><circle cx="47" cy="118" r="6" fill="#7ED957" stroke="#3B2E2A" stroke-width="2"/>' : ''}
+          ${cfg.lollipop ? '<line x1="138" y1="115" x2="148" y2="85" stroke="#3B2E2A" stroke-width="3.5"/><circle cx="148" cy="82" r="12" fill="#FF9EB5" stroke="#3B2E2A" stroke-width="3"/>' : ''}
+          <text x="90" y="148" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="13" fill="#3B2E2A">${cfg.text}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    // =========================================================================
+    // 2. WEB AUDIO API CHIMES
+    // =========================================================================
+    let audioCtx = null;
+
+    function playChime(freqs = [523.25, 659.25], duration = 0.16) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        freqs.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + duration + 0.02);
+        });
+      } catch (err) {
+        // Silently ignore audio errors in restricted environments
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      setText('sound-icon', state.soundEnabled ? '♪' : '✕');
+      if (state.soundEnabled) playChime([523.25, 783.99], 0.14);
+    }
+
+    // =========================================================================
+    // 3. STAGE NAVIGATION & ENVELOPE
+    // =========================================================================
+    function goToStage(stageNum) {
+      state.stage = stageNum;
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById(`stage-${i}`);
+        if (el) {
+          if (i === stageNum) {
+            el.classList.remove('hidden');
+            el.classList.remove('panel-enter');
+            void el.offsetWidth;
+            el.classList.add('panel-enter');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+        const dot = document.querySelector(`[data-stage-dot="${i}"]`);
+        if (dot) {
+          if (i === stageNum) {
+            dot.className = 'w-5 h-2.5 rounded-full bg-blushDeep border-2 border-ink transition-all duration-300';
+          } else if (i < stageNum) {
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-blush border-2 border-ink transition-all duration-300';
+          } else {
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-paperWarm border-2 border-ink transition-all duration-300';
+          }
+        }
+      }
+
+      if (stageNum === 2) {
+        renderMangaPanel();
+      } else if (stageNum === 3) {
+        startLoveMinigame();
+      } else {
+        game.running = false;
+        if (game.timerId) clearInterval(game.timerId);
+        if (game.rafId) cancelAnimationFrame(game.rafId);
+      }
+    }
+
+    function openEnvelope() {
+      const box = document.getElementById('envelope-box');
+      if (box && box.classList.contains('is-open')) return;
+      if (box) box.classList.add('is-open');
+      playChime([523.25, 659.25, 783.99], 0.2);
+      setTimeout(() => {
+        goToStage(2);
+      }, 650);
+    }
+
+    function prevMangaPanel() {
+      playChime([440, 392], 0.14);
+      if (state.panelIndex > 0) {
+        state.panelIndex--;
+        renderMangaPanel();
+      } else {
+        goToStage(1);
+      }
+    }
+
+    // =========================================================================
+    // 4. STAGE 2: MANGA MEMORY LOG PANELS (SAFE DOM CONSTRUCTION)
+    // =========================================================================
+    function renderMangaPanel() {
+      const panel = MANGA_PANELS[state.panelIndex];
+      const viewport = document.getElementById('manga-panel-viewport');
+      setText('panel-counter', `第 ${state.panelIndex + 1} / ${MANGA_PANELS.length} 话`);
+      if (!viewport || !panel) return;
+
+      // Clear previous content safely
+      viewport.replaceChildren();
+
+      const badge = document.createElement('span');
+      badge.className = 'bg-blushLight border-2 border-ink rounded-full px-3 py-0.5 text-xs font-bold text-ink mb-3';
+      badge.textContent = panel.badge;
+
+      const frame = document.createElement('div');
+      frame.className = 'sticker-frame w-48 h-40 sm:w-56 sm:h-44 p-2 mb-3 bg-white anim-float-frame flex items-center justify-center';
+
+      const tape = document.createElement('div');
+      tape.className = 'washi-tape';
+
+      const img = document.createElement('img');
+      img.id = 'img-manga-panel';
+      img.alt = '吉伊漫画分镜';
+      img.referrerPolicy = 'no-referrer';
+      img.className = 'w-full h-full object-contain rounded-xl';
+
+      const sfx = document.createElement('span');
+      sfx.className = 'absolute bottom-1.5 right-2 bg-butter border-2 border-ink rounded-full px-2 py-0.5 text-[10px] font-bold text-ink';
+      sfx.textContent = panel.sfx;
+
+      frame.append(tape, img, sfx);
+
+      const title = document.createElement('h3');
+      title.className = 'text-lg sm:text-xl font-bold text-ink leading-snug mb-1.5';
+      title.textContent = panel.title;
+
+      const caption = document.createElement('p');
+      caption.className = 'text-xs sm:text-sm text-inkSoft font-semibold leading-relaxed max-w-sm';
+      caption.textContent = panel.caption;
+
+      viewport.append(badge, frame, title, caption);
+
+      applyGifWithFallback(img, panel.scene);
+
+      const dotsContainer = document.getElementById('panel-dots');
+      if (dotsContainer) {
+        dotsContainer.replaceChildren();
+        MANGA_PANELS.forEach((_, idx) => {
+          const dot = document.createElement('span');
+          dot.className = `w-3 h-3 rounded-full ${idx === state.panelIndex ? 'bg-blushDeep' : 'bg-paperWarm'} border-2 border-ink transition-colors`;
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      setText('btn-panel-next', state.panelIndex === MANGA_PANELS.length - 1 ? '开始迷你任务！🎮' : '下一页 ♡');
+    }
+    function applyGifWithFallback(imgEl, sceneKey) {
+      if (!imgEl) return;
+      imgEl.referrerPolicy = 'no-referrer';
+      const fallbackSrc = buildFallbackStickerURI(sceneKey);
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallbackSrc;
+      };
+      imgEl.src = SCENE_GIFS[sceneKey] || fallbackSrc;
+    }
+
+    function nextMangaPanel() {
+      playChime([523.25, 659.25], 0.16);
+      if (state.panelIndex < MANGA_PANELS.length - 1) {
+        state.panelIndex++;
+        renderMangaPanel();
+      } else {
+        goToStage(3);
+      }
+    }
+
+    // =========================================================================
+    // 5. 100% WIN-RATE CHIIKAWA LOVE CATCHER MINIGAME (CHALLENGING YET UNLOSABLE!)
+    // =========================================================================
+    const game = {
+      running: false,
+      won: false,
+      rafId: null,
+      timerId: null,
+      score: 0,
+      target: 15,
+      timeLeft: 10,
+      misses: 0,
+      magnetActive: false,
+      magnetTimer: 0,
+      dizzyTimer: 0,
+      basketX: 0.5,
+      hearts: [],
+      obstacles: [],
+      sparkles: [],
+      spawnCooldown: 0,
+      obstacleCooldown: 1.4,
+    };
+
+    function startLoveMinigame() {
+      const canvas = document.getElementById('love-game-canvas');
+      const container = document.getElementById('minigame-container');
+      if (!canvas || !container) return;
+
+      const rect = container.getBoundingClientRect();
+      canvas.width = Math.max(280, Math.floor(rect.width));
+      canvas.height = Math.max(220, Math.floor(rect.height));
+
+      game.running = true;
+      game.won = false;
+      game.score = 0;
+      game.timeLeft = 10;
+      game.misses = 0;
+      game.magnetActive = false;
+      game.magnetTimer = 0;
+      game.dizzyTimer = 0;
+      game.basketX = 0.5;
+      game.hearts = [];
+      game.obstacles = [];
+      game.sparkles = [];
+      game.spawnCooldown = 0;
+      game.obstacleCooldown = 1.2;
+
+      const winOverlay = document.getElementById('game-win-overlay');
+      if (winOverlay) winOverlay.classList.add('hidden');
+      updateGameHUD();
+
+      for (let i = 0; i < 3; i++) {
+        spawnHeart(0.2 + i * 0.3, -20 - i * 55, false);
+      }
+
+      if (game.timerId) clearInterval(game.timerId);
+      game.timerId = setInterval(() => {
+        if (!game.running || game.won) return;
+        game.timeLeft--;
+
+        if (game.timeLeft <= 1 && game.score < game.target) {
+          game.timeLeft = 7;
+          triggerBuddyAssist('time');
+        }
+        updateGameHUD();
+      }, 1000);
+
+      let lastTime = performance.now();
+      function loop(now) {
+        if (!game.running) return;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        updateLoveMinigame(dt, canvas);
+        drawLoveMinigame(canvas);
+        game.rafId = requestAnimationFrame(loop);
+      }
+      if (game.rafId) cancelAnimationFrame(game.rafId);
+      game.rafId = requestAnimationFrame(loop);
+    }
+
+    function spawnHeart(normX = Math.random() * 0.84 + 0.08, startY = -18, isGolden = false) {
+      game.hearts.push({
+        x: normX,
+        y: startY,
+        vy: isGolden ? 205 : 175 + Math.random() * 55,
+        vx: (Math.random() - 0.5) * 0.24,
+        radius: isGolden ? 18 : 14,
+        isGolden,
+        wobble: Math.random() * Math.PI * 2,
+      });
+    }
+
+    function spawnObstacle() {
+      game.obstacles.push({
+        x: Math.random() * 0.82 + 0.09,
+        y: -20,
+        vy: 185 + Math.random() * 45,
+        radius: 15,
+        spin: 0,
+      });
+    }
+
+    function triggerBuddyAssist(reason) {
+      if (!game.running || game.won) return;
+      game.magnetActive = true;
+      game.magnetTimer = 4.2;
+      game.dizzyTimer = 0;
+      game.obstacles = [];
+
+      if (reason === 'button') {
+        playChime([587.33, 783.99, 987.77, 1174.66], 0.22);
+      }
+
+      for (let i = 0; i < 4; i++) {
+        spawnHeart(game.basketX + (Math.random() - 0.5) * 0.3, -15 - i * 36, true);
+      }
+    }
+
+    function nudgeBasket(dir) {
+      if (!game.running || game.won) return;
+      const step = game.dizzyTimer > 0 ? 0.06 : 0.12;
+      game.basketX = Math.max(0.1, Math.min(0.9, game.basketX + dir * step));
+      playChime([659.25], 0.08);
+    }
+
+    function updateLoveMinigame(dt, canvas) {
+      if (game.won) return;
+
+      if (game.dizzyTimer > 0) {
+        game.dizzyTimer = Math.max(0, game.dizzyTimer - dt);
+      }
+
+      if (game.magnetActive) {
+        game.magnetTimer -= dt;
+        if (game.magnetTimer <= 0) {
+          game.magnetActive = false;
+        }
+      }
+
+      game.spawnCooldown -= dt;
+      if (game.spawnCooldown <= 0) {
+        game.spawnCooldown = game.magnetActive ? 0.38 : 0.52;
+        spawnHeart(Math.random() * 0.84 + 0.08, -18, Math.random() < 0.25);
+      }
+
+      if (!game.magnetActive) {
+        game.obstacleCooldown -= dt;
+        if (game.obstacleCooldown <= 0) {
+          game.obstacleCooldown = 1.45;
+          spawnObstacle();
+        }
+      }
+
+      const w = canvas.width;
+      const h = canvas.height;
+      const basketPxX = game.basketX * w;
+      const basketPxY = h - 38;
+      const catchRadius = game.magnetActive ? 64 : 38;
+
+      for (let i = game.hearts.length - 1; i >= 0; i--) {
+        const heart = game.hearts[i];
+        heart.wobble += dt * 6;
+        heart.y += heart.vy * dt;
+        heart.x += heart.vx * dt;
+        if (heart.x < 0.08 || heart.x > 0.92) heart.vx *= -1;
+
+        if (game.magnetActive) {
+          heart.x += (game.basketX - heart.x) * Math.min(1, dt * 4.8);
+        }
+
+        const hx = heart.x * w + Math.sin(heart.wobble) * 11;
+        const hy = heart.y;
+
+        const dist = Math.hypot(hx - basketPxX, hy - basketPxY);
+        if (dist <= catchRadius) {
+          const pts = heart.isGolden ? 2 : 1;
+          game.score = Math.min(game.target, game.score + pts);
+          playChime(heart.isGolden ? [783.99, 1046.5] : [659.25, 880], 0.14);
+
+          for (let s = 0; s < 6; s++) {
+            game.sparkles.push({
+              x: hx,
+              y: hy,
+              vx: (Math.random() - 0.5) * 140,
+              vy: -40 - Math.random() * 90,
+              life: 0.5,
+            });
+          }
+
+          game.hearts.splice(i, 1);
+          updateGameHUD();
+
+          if (game.score >= game.target) {
+            completeLoveMinigame();
+            return;
+          }
+          continue;
+        }
+
+        if (hy > h - 8) {
+          game.misses++;
+          game.hearts.splice(i, 1);
+          if (game.misses >= 5 && !game.magnetActive) {
+            game.misses = 0;
+            triggerBuddyAssist('miss');
+          }
+        }
+      }
+
+      for (let i = game.obstacles.length - 1; i >= 0; i--) {
+        const obs = game.obstacles[i];
+        obs.y += obs.vy * dt;
+        obs.spin += dt * 5;
+        const ox = obs.x * w;
+        const oy = obs.y;
+
+        if (Math.hypot(ox - basketPxX, oy - basketPxY) <= 34) {
+          game.dizzyTimer = 0.9;
+          game.obstacles.splice(i, 1);
+          playChime([330, 277.18], 0.15);
+          continue;
+        }
+
+        if (oy > h + 20) {
+          game.obstacles.splice(i, 1);
+        }
+      }
+
+      for (let i = game.sparkles.length - 1; i >= 0; i--) {
+        const sp = game.sparkles[i];
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.life -= dt;
+        if (sp.life <= 0) game.sparkles.splice(i, 1);
+      }
+    }
+
+    function drawLoveMinigame(canvas) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = '#A8E6CF';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h + 18, w * 0.65, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#3B2E2A';
+      ctx.stroke();
+
+      game.hearts.forEach((heart) => {
+        const hx = heart.x * w + Math.sin(heart.wobble) * 11;
+        const hy = heart.y;
+        drawCuteHeart(ctx, hx, hy, heart.radius, heart.isGolden ? '#FFE066' : '#FF6B93');
+      });
+
+      game.obstacles.forEach((obs) => {
+        const ox = obs.x * w;
+        const oy = obs.y;
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.rotate(Math.sin(obs.spin) * 0.25);
+        ctx.fillStyle = '#B8A9C9';
+        ctx.strokeStyle = '#3B2E2A';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, obs.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#3B2E2A';
+        ctx.beginPath();
+        ctx.arc(-5, -2, 2.2, 0, Math.PI * 2);
+        ctx.arc(5, -2, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-4, 5);
+        ctx.lineTo(0, 2);
+        ctx.lineTo(4, 5);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+            const cx = game.basketX * w;
+      const cy = h - 34;
+
+      // Raised cute arms behind the body so they blend cleanly
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#3B2E2A';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(cx - 25, cy - 3, 7, 10, -0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx + 25, cy - 3, 7, 10, 0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cute small round ears
+      ctx.beginPath();
+      ctx.arc(cx - 17, cy - 20, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + 17, cy - 20, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Plump Chiikawa body
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 27, 23, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Soft pink blush cheeks
+      ctx.fillStyle = 'rgba(255, 158, 181, 0.78)';
+      ctx.beginPath();
+      ctx.ellipse(cx - 15, cy + 4, 6.5, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx + 15, cy + 4, 6.5, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Nagano-style cheek hatch lines
+      ctx.strokeStyle = '#3B2E2A';
+      ctx.lineWidth = 1.4;
+      [-17, -14.5, 14.5, 17].forEach((dx) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + dx + 1, cy + 2);
+        ctx.lineTo(cx + dx - 1, cy + 6);
+        ctx.stroke();
+      });
+
+      // Little soft eyebrows
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, cy - 11);
+      ctx.lineTo(cx - 8, cy - 12);
+      ctx.moveTo(cx + 8, cy - 12);
+      ctx.lineTo(cx + 12, cy - 11);
+      ctx.stroke();
+
+      // Sparkling eyes or dizzy eyes
+      ctx.fillStyle = '#3B2E2A';
+      ctx.lineWidth = 2.6;
+      if (game.dizzyTimer > 0) {
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('>', cx - 8.5, cy + 1);
+        ctx.fillText('<', cx + 8.5, cy + 1);
+      } else {
+        ctx.beginPath();
+        ctx.arc(cx - 8.5, cy - 3.5, 3.2, 0, Math.PI * 2);
+        ctx.arc(cx + 8.5, cy - 3.5, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        // White eye shine dots
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(cx - 9.6, cy - 4.7, 1.2, 0, Math.PI * 2);
+        ctx.arc(cx + 7.4, cy - 4.7, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Signature tiny 'w' mouth
+      ctx.strokeStyle = '#3B2E2A';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 5, cy + 3.5);
+      ctx.quadraticCurveTo(cx - 2.5, cy + 7.5, cx, cy + 3.5);
+      ctx.quadraticCurveTo(cx + 2.5, cy + 7.5, cx + 5, cy + 3.5);
+      ctx.stroke();
+
+
+      game.sparkles.forEach((sp) => {
+        ctx.fillStyle = '#FFE066';
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawCuteHeart(ctx, x, y, size, fill) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = '#3B2E2A';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      const s = size * 0.55;
+      ctx.moveTo(0, s);
+      ctx.bezierCurveTo(-s * 1.4, 0, -s * 1.4, -s * 1.1, 0, -s * 0.45);
+      ctx.bezierCurveTo(s * 1.4, -s * 1.1, s * 1.4, 0, 0, s);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function updateGameHUD() {
+      const barEl = document.getElementById('game-progress-bar');
+      setText('game-score-text', String(game.score));
+      setText('game-timer-badge', `⏱ ${game.timeLeft}秒`);
+      const pct = Math.min(100, Math.round((game.score / game.target) * 100));
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function completeLoveMinigame() {
+      game.won = true;
+      if (game.timerId) clearInterval(game.timerId);
+      playChime([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.32);
+      const winOverlay = document.getElementById('game-win-overlay');
+      if (winOverlay) winOverlay.classList.remove('hidden');
+      burstConfetti();
+    }
+
+    function bindMinigameControls() {
+      const canvas = document.getElementById('love-game-canvas');
+      if (!canvas) return;
+      const updateFromClientX = (clientX) => {
+        if (!game.running || game.won) return;
+        const rect = canvas.getBoundingClientRect();
+        const targetNorm = Math.max(0.1, Math.min(0.9, (clientX - rect.left) / rect.width));
+        if (game.dizzyTimer > 0) {
+          game.basketX += (targetNorm - game.basketX) * 0.25;
+        } else {
+          game.basketX = targetNorm;
+        }
+      };
+      canvas.addEventListener('pointermove', (e) => updateFromClientX(e.clientX));
+      canvas.addEventListener('pointerdown', (e) => updateFromClientX(e.clientX));
+    }
+
+    // =========================================================================
+    // 6. STAGE 4: HOLD-YES TO VANISH NO + DODGING NO BUTTON
+    // =========================================================================
+    function setNoButtonHidden(hidden) {
+      const btnNo = document.getElementById('btn-no');
+      if (!btnNo) return;
+      if (hidden) {
+        btnNo.style.opacity = '0';
+        btnNo.style.visibility = 'hidden';
+        btnNo.style.transform = 'scale(0)';
+        btnNo.style.pointerEvents = 'none';
+      } else if (state.noDodgeCount <= 5) {
+        btnNo.style.opacity = '1';
+        btnNo.style.visibility = 'visible';
+        btnNo.style.pointerEvents = 'auto';
+        if (state.noDodgeCount === 0) {
+          btnNo.style.transform = '';
+        }
+      }
+    }
+
+    function handleYesHoldStart(e) {
+      if (e && e.type === 'pointerdown' && e.button !== undefined && e.button !== 0) return;
+      state.isHoldingYes = true;
+      setNoButtonHidden(true);
+
+      const frame = document.getElementById('proposal-sticker-box');
+      if (frame) frame.classList.remove('anim-panic');
+      applyGifWithFallback(document.getElementById('img-proposal-reaction'), 'celebrate');
+      setText('proposal-sfx-badge', '呀哈——！💖');
+      setText('proposal-speech', '哇啊啊——！！太好啦——！！（好开心！！）🎉💖');
+      playChime([659.25, 880], 0.14);
+    }
+
+    function handleYesHoldEnd(e) {
+      if (!state.isHoldingYes) return;
+      state.isHoldingYes = false;
+      acceptProposal();
+    }
+
+    function handleYesHoldCancel() {
+      if (!state.isHoldingYes) return;
+      state.isHoldingYes = false;
+      setNoButtonHidden(false);
+
+      if (state.noDodgeCount > 0) {
+        const reaction = NO_REACTIONS[Math.min(state.noDodgeCount - 1, NO_REACTIONS.length - 1)];
+        applyGifWithFallback(document.getElementById('img-proposal-reaction'), 'crying');
+        setText('proposal-sfx-badge', reaction.sfx);
+        setText('proposal-speech', reaction.speech);
+      } else {
+        applyGifWithFallback(document.getElementById('img-proposal-reaction'), 'hopeful');
+        setText('proposal-sfx-badge', '害羞...💓');
+        setText('proposal-speech', '小八: なんとかなれーッ！（一定会有办法的！！）✨');
+      }
+    }
+
+    function handleYesKeyDown(e) {
+      if ((e.key === ' ' || e.key === 'Enter') && !state.isHoldingYes) {
+        e.preventDefault();
+        handleYesHoldStart(e);
+      }
+    }
+
+    function handleYesKeyUp(e) {
+      if ((e.key === ' ' || e.key === 'Enter') && state.isHoldingYes) {
+        e.preventDefault();
+        handleYesHoldEnd(e);
+      }
+    }
+
+    function handleNoDodge(e) {
+      if (e) e.preventDefault();
+      state.noDodgeCount++;
+
+      const frame = document.getElementById('proposal-sticker-box');
+      if (frame) frame.classList.add('anim-panic');
+
+      const reaction = NO_REACTIONS[Math.min(state.noDodgeCount - 1, NO_REACTIONS.length - 1)];
+      applyGifWithFallback(document.getElementById('img-proposal-reaction'), 'crying');
+      setText('proposal-sfx-badge', reaction.sfx);
+      setText('proposal-speech', reaction.speech);
+
+      const btnYes = document.getElementById('btn-yes');
+      if (btnYes) {
+        const scale = Math.min(1 + state.noDodgeCount * 0.14, 1.65);
+        btnYes.style.transform = `scale(${scale})`;
+      }
+
+      const btnNo = document.getElementById('btn-no');
+      if (btnNo) {
+        btnNo.textContent = reaction.noText;
+        if (state.noDodgeCount > 5) {
+          setNoButtonHidden(true);
+        } else {
+          const offsetX = (Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * 55);
+          const offsetY = (Math.random() - 0.5) * 44;
+          btnNo.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${Math.max(0.74, 1 - state.noDodgeCount * 0.05)})`;
+        }
+      }
+
+      playChime([392.0, 349.23], 0.18);
+    }
+
+    function acceptProposal() {
+      playChime([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.35);
+      goToStage(5);
+      burstConfetti();
+    }
+
+    function sendToGmail() {
+      playChime([659.25, 880, 1046.5], 0.25);
+      const replySubject = "吉伊告白任务通关回应";
+      const replyBody = "我愿意做你的女朋友 ♡\n\n（吉伊、小八和乌萨奇都见证啦！任务圆满通关！🎉💖☘）";
+
+      // Modern, safe Clipboard API instead of deprecated execCommand('copy')
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(replyBody).catch(() => {
+          // Silently ignore if clipboard permissions are restricted
+        });
+      }
+
+      const toast = document.getElementById('gmail-toast');
+      if (toast) {
+        toast.classList.remove('hidden');
+      }
+
+      const recipientEmail = 'bryteh19@gmail.com';
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`;
+
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 7. PASTEL CONFETTI & FLOATING BACKGROUND DECOR
+    // =========================================================================
+    function initFloatingDecor() {
+      const container = document.getElementById('floating-decor');
+      if (!container) return;
+      const motifs = ['♡', '✦', '☘', '✿', '♪'];
+      const colors = ['#FF9EB5', '#7CC6FE', '#FFE066', '#A8E6CF'];
+
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement('span');
+        span.textContent = motifs[i % motifs.length];
+        span.style.position = 'absolute';
+        span.style.left = `${(i * 19 + 7) % 94}%`;
+        span.style.top = `${(i * 23 + 9) % 90}%`;
+        span.style.fontSize = `${16 + (i % 3) * 6}px`;
+        span.style.color = colors[i % colors.length];
+        span.style.opacity = '0.75';
+        span.style.animation = `${i % 2 === 0 ? 'bgDriftA' : 'bgDriftB'} ${4 + (i % 4)}s ease-in-out infinite`;
+        span.style.animationDelay = `${(i % 5) * 0.4}s`;
+        container.appendChild(span);
+      }
+    }
+
+    function burstConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#FF9EB5', '#FF6B93', '#7CC6FE', '#FFE066', '#A8E6CF'];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        size: 7 + Math.random() * 8,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.14,
+        shape: ['heart', 'circle', 'star'][Math.floor(Math.random() * 3)],
+      }));
+
+      let frames = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = '#3B2E2A';
+          ctx.lineWidth = 1.6;
+
+          if (p.shape === 'heart') {
+            ctx.beginPath();
+            const s = p.size * 0.6;
+            ctx.moveTo(0, s);
+            ctx.bezierCurveTo(-s * 1.4, 0, -s * 1.4, -s * 1.1, 0, -s * 0.45);
+            ctx.bezierCurveTo(s * 1.4, -s * 1.1, s * 1.4, 0, 0, s);
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+
+        frames++;
+        if (frames < 175) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    function initProposalQuest() {
+      applyGifWithFallback(document.getElementById('img-envelope'), 'envelope');
+      applyGifWithFallback(document.getElementById('img-game-win'), 'gameWin');
+      applyGifWithFallback(document.getElementById('img-proposal-reaction'), 'hopeful');
+      applyGifWithFallback(document.getElementById('img-celebrate'), 'celebrate');
+
+      const today = new Date();
+      setText('cert-date', today.toLocaleDateString('zh-CN', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      }));
+
+      initFloatingDecor();
+      bindMinigameControls();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProposalQuest);
+    } else {
+      initProposalQuest();
+    }
+  </script>
+</body>
+</html>
